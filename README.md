@@ -40,6 +40,8 @@ Add the new pack object to the packs array (keep the old ones — the app picks 
 Set its generated to a string later than the one it replaces. Packs with the same pack_id only replace an existing one when generated is greater.
 Set effective.military_pay_start to the date the new tables take effect.
 Commit. The app picks it up on the next Check for updates.
+
+VA rates change on 1 December, a month before the pay tables. Put the new table in the current pack's va_comp and set effective.va_comp_start to VA's effective date. From 1.0.22 the app keeps pricing earlier days at the table it shipped with, so October and November waiver days stay at the old rates. Older versions use the new table for every day, so publish on or after the effective date, not before. Every pack carries its own va_comp, the 2027 pack included: a pack that declares va_comp_start but leaves the table out makes 1.0.22 and 1.0.23 price from that date at the old rates.
 Rate calendar
 Table	Rolls
 Basic pay, BAS, BAH RC/T	1 January
